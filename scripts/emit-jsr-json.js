@@ -11,7 +11,7 @@ writeFileSync("dist/jsr.json", JSON.stringify({
 	name,
 	version,
 	license,
-	exports: await getExports(`.ts`),
+	exports: await getExports(".d.ts", ".js"),
 	imports: { "@samual/types": `jsr:@samual/types@${dependencies[`@samual/types`]}` }
 }, undefined, "\t"))
 
