@@ -58,6 +58,26 @@ export class NormalizeNonIntegerDurationError extends NormalizeDurationError {}
 Object.defineProperty(NormalizeNonIntegerDurationError.prototype, `name`, { value: `NormalizeDurationNonIntegerError` })
 
 /**
+ * Error that can be thrown by {@linkcode normalizeDuration()} for trying to normalize negative numbers.
+ *
+ * @example Basic Usage
+ * ```ts
+ * import { normalizeDuration, NormalizeNonIntegerDurationError } from "@samual/duration"
+ *
+ * try {
+ * 	normalizeDuration(duration)
+ * } catch (error) {
+ * 	if (error instanceof NormalizeNegativeDurationError) {
+ * 		// ...
+ * 	} else
+ * 		throw error
+ * }
+ * ```
+ */
+export class NormalizeNegativeDurationError extends NormalizeDurationError {}
+Object.defineProperty(NormalizeNegativeDurationError.prototype, `name`, { value: `NormalizeNegativeDurationError` })
+
+/**
  * Normalize a {@linkcode Duration}.
  *
  * e.g. 120,000 milliseconds becomes 2 minutes.
@@ -67,6 +87,7 @@ Object.defineProperty(NormalizeNonIntegerDurationError.prototype, `name`, { valu
  * @param duration The {@linkcode Duration} to be normalized.
  * @throws Any {@linkcode NormalizeDurationError}.
  * @throws A {@linkcode NormalizeNonIntegerDurationError} for trying to normalize a duration with numbers that aren't integers.
+ * @throws A {@linkcode NormalizeNegativeDurationError} for trying to normalize a duration with negative number(s).
  *
  * @example Basic Usage
  * ```ts
@@ -134,6 +155,11 @@ if (import.meta.vitest) {
 
 	test(`normalizeDuration() throws for non-integers`, () => {
 		expect(() => normalizeDuration({ seconds: 1.5 })).toThrow(NormalizeNonIntegerDurationError)
+	})
+
+	test(`normalizeDuration() throws for negative numbers`, () => {
+		expect(() => normalizeDuration({ seconds: -0 })).toThrow(NormalizeNegativeDurationError)
+		expect(() => normalizeDuration({ seconds: -1 })).toThrow(NormalizeNegativeDurationError)
 	})
 
 	test(`normalizeDuration() only produces integers`, () => {
