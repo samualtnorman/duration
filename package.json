@@ -37,7 +37,7 @@
 	},
 	"engines": {
 		"node": "^20.10 || ^22 || >=24",
-		"pnpm": "^10"
+		"pnpm": "^12"
 	},
 	"private": true
 }
