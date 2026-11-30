@@ -102,8 +102,15 @@ Object.defineProperty(NormalizeNegativeDurationError.prototype, `name`, { value:
  * ```
  */
 export function normalizeDuration(duration: Duration): void {
-	if (Object.values(duration).some(value => value && !Number.isInteger(value)))
-		throw new NormalizeNonIntegerDurationError(`Given number must be an integer`)
+	for (const value of Object.values(duration)) {
+		if (value) {
+			if (!Number.isInteger(value))
+				throw new NormalizeNonIntegerDurationError(`Given number must be an integer`)
+
+			if (value < 0)
+				throw new NormalizeNegativeDurationError(`Given number must be non-negative`)
+		}
+	}
 
 	let milliseconds = duration.milliseconds ?? 0
 	let seconds = duration.seconds ?? 0
