@@ -84,6 +84,8 @@ Object.defineProperty(NormalizeNegativeDurationError.prototype, `name`, { value:
  *
  * This function mutates the given `Duration`, hence why it doesn't return anything.
  *
+ * Treats -0 the same as 0 and may normalize -0 to 0.
+ *
  * @param duration The {@linkcode Duration} to be normalized.
  * @throws Any {@linkcode NormalizeDurationError}.
  * @throws A {@linkcode NormalizeNonIntegerDurationError} for trying to normalize a duration with numbers that aren't integers.
@@ -158,7 +160,6 @@ if (import.meta.vitest) {
 	})
 
 	test(`normalizeDuration() throws for negative numbers`, () => {
-		expect(() => normalizeDuration({ seconds: -0 })).toThrow(NormalizeNegativeDurationError)
 		expect(() => normalizeDuration({ seconds: -1 })).toThrow(NormalizeNegativeDurationError)
 	})
 
